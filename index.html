@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 - Ultimate Celebration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-container">
+            <div class="loader-circle"></div>
+            <div class="loader-text">Preparing Celebration...</div>
+        </div>
+    </div>
+
+    <!-- Starfield Background -->
+    <div class="starfield" id="starfield"></div>
+
+    <!-- Interactive Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">🎊 NY2026</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#wishes">Wishes</a></li>
+                <li><a href="#resolutions">Resolutions</a></li>
+                <li><a href="#message">Send Message</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="year-display">2026</h1>
+            <h2 class="hero-title">Happy New Year!</h2>
+            <p class="hero-subtitle">Welcome to a year of infinite possibilities and extraordinary moments</p>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="megaCelebrate()">
+                    <i class="fas fa-rocket"></i> Mega Celebration!
+                </button>
+                <button class="btn btn-secondary" onclick="showWishModal()">
+                    <i class="fas fa-sparkles"></i> Make a Wish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section class="wishes-section" id="wishes">
+        <h2 class="section-title">✨ New Year Wishes ✨</h2>
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <span class="wish-icon">🚀</span>
+                <h3 class="wish-title">Innovation & Growth</h3>
+                <p class="wish-text">May 2026 be your breakthrough year! Embrace change, innovate boldly, and watch your dreams take flight beyond the stars!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">💎</span>
+                <h3 class="wish-title">Success & Achievement</h3>
+                <p class="wish-text">Every goal you set is within reach. May you conquer mountains, break barriers, and achieve the extraordinary!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">🌈</span>
+                <h3 class="wish-title">Joy & Happiness</h3>
+                <p class="wish-text">May your days be painted with colors of joy, laughter echo in your heart, and happiness be your constant companion!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">⚡</span>
+                <h3 class="wish-title">Energy & Vitality</h3>
+                <p class="wish-text">Charge up for an amazing year ahead! May you be filled with boundless energy, perfect health, and unstoppable momentum!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">🎯</span>
+                <h3 class="wish-title">Focus & Clarity</h3>
+                <p class="wish-text">May your vision be crystal clear, your focus laser-sharp, and your path illuminated with purpose and direction!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">🌟</span>
+                <h3 class="wish-title">Dreams & Magic</h3>
+                <p class="wish-text">Dare to dream the impossible! May 2026 bring magical moments, serendipitous encounters, and dreams coming true!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">🤝</span>
+                <h3 class="wish-title">Love & Connection</h3>
+                <p class="wish-text">May your heart be full of love, your life rich with meaningful connections, and your relationships flourish beautifully!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">🎨</span>
+                <h3 class="wish-title">Creativity & Expression</h3>
+                <p class="wish-text">Unleash your creative genius! May you paint your masterpiece, write your story, and express your unique brilliance!</p>
+            </div>
+            <div class="wish-card">
+                <span class="wish-icon">🏆</span>
+                <h3 class="wish-title">Victory & Triumph</h3>
+                <p class="wish-text">Every challenge is an opportunity to shine! May you emerge victorious, celebrate triumphs, and inspire others!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resolution Maker Section -->
+    <section class="resolution-section" id="resolutions">
+        <div class="resolution-container">
+            <h2 class="section-title">🎯 Make Your 2026 Resolutions</h2>
+            <input type="text" class="resolution-input" id="resolutionInput" placeholder="Enter your New Year resolution...">
+            <button class="btn btn-primary" onclick="addResolution()">
+                <i class="fas fa-plus-circle"></i> Add Resolution
+            </button>
+            <div class="resolutions-list" id="resolutionsList"></div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message-section" id="message">
+        <h2 class="section-title">💌 Send Your New Year Message</h2>
+        <form class="message-form" onsubmit="sendMessage(event)">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label for="message">Your New Year Message</label>
+                <textarea id="message" name="message" required placeholder="Share your New Year wishes and dreams for 2026..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p style="color: var(--neon-gold); font-size: 1.2rem; margin-bottom: 1rem;">
+            🎊 Welcome to 2026 - The Year of Infinite Possibilities! 🎊
+        </p>
+        <p>&copy; 2026 Happy New Year Celebration. Crafted with 💜 and ✨</p>
+    </footer>
+
+    <!-- Music Visualizer -->
+    <div class="music-visualizer" onclick="toggleMusic()" title="Toggle Celebration Music">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="wishModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 style="color: var(--neon-gold); margin-bottom: 1.5rem; font-size: 2.5rem;">
+                🎉 Happy New Year 2026! 🎉
+            </h2>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem; line-height: 1.8;">
+                May this extraordinary year bring you:<br>
+                ✨ Endless joy and laughter<br>
+                🚀 Success beyond imagination<br>
+                💖 Love that fills your heart<br>
+                🌟 Dreams that become reality<br>
+                🎯 Goals that you crush with ease
+            </p>
+            <button class="btn btn-primary" onclick="closeModal()">
+                <i class="fas fa-sparkles"></i> Let's Make Magic!
+            </button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
